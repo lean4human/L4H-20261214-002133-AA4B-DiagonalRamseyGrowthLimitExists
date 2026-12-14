@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "80a79b7df6e3783d4358a89fc151c3a9df444c565098e923b08996ceb238b74d",
-      "source": {
-        "revision": "b0a922cee4a83880e6edef25be8daa59ebe1393b",
-        "path": "README.md",
-        "sha256": "cc980d26e7bc1668890b60064d98fa5ef8195e695ff790a853738bec6107cd68",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "December 1957, page 21 immediately after equation (2). The existence question is also the first part of Section V, equation (1), in the 1981 paper.",
-        "prior_credit": "Paul Erdős proved the classical exponential lower bound. Chen, Fan and Wang give a computer-assisted exponential upper bound. A Formal Conjectures statement uses an unspecified answer to denote the limit."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $k$, let $R(k,k)$ be the least positive integer $n$ such that every red–blue colouring of the edges of the complete graph $K_n$ contains a monochromatic copy of $K_k$. Does the real limit $$\\lim_{k\\to\\infty} R(k,k)^{1/k}$$ exist?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于对角拉姆齐数增长极限存在性的猜想",
           "value": "固定经典两色 Ramsey 数指数增长率的存在性问题。证明该序列收敛或证明它没有实数极限，都能解决这一问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "对正 k，n 等于零及 n 小于 k 都无法提供足量顶点。k 等于一时最小顶点数是一。自然数索引增加的零项不影响 atTop。",
+        "correspondence": {
+          "conclusion": "Lean 在实数中量化一个 L，要求所有自然数尾部上的 Ramsey 根序列趋近 L。证明其整体否定就排除每个实数 L。",
+          "correspondence": "中英文题面与假设逐项对应。两种语言均明确正索引、最小正顶点数、每一种红蓝染边、同阶单色团和整个序列的实数极限。",
+          "definitions": "原文 f(k,k) 与冻结稿 R(k,k) 都取对每种染边保证存在单色 k 团的最小顶点数。Lean 用简单图、补图及相同顶点集表达两种颜色。",
+          "hypotheses": "正整数 k 决定两种颜色相同的团阶，每条无向边恰分一种颜色。有限 Ramsey 定理保证合格顶点数存在。",
+          "reviewer": "site-review-uFd6OKchwTVAYGz2cinmy0MKuZq-FSFn-MYyKrEn43s",
+          "scope": "收录的是 1957 年独立猜想及 1981 年第一问。Erdős Problems 第 77 题的主文要求精确求值，注释另载存在性的独立悬赏。",
+          "source_statement": "1957 年 12 月原文第 21 页式（2）后猜测对角 Ramsey 数的 k 次方根有极限。1981 年第 V 节式（1）把证明存在性和确定数值分别列出。"
+        },
+        "dependencies": "冻结文件仅导入 Mathlib，并使用自然数 sInf、有限集合、简单图及其补图、实数幂和滤子收敛。外部文献及占位声明没有用于定义这个 Prop。",
+        "domains": "顶点数 n 和团阶 k 在 Lean 中为自然数，图的顶点类型是 Fin n。极限和幂指数均为实数，正文中的 k 遍历正整数。",
+        "evidence": {
+          "audit_sha256": "e92cdbca08e1f38c0fc05ef5a5de7582b18a9610ebb9d2a653352b283d7a7032",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60d4bbda87f1941a41c97c22589f0d858e74428840eeef58dc09e4e493e8a6be"
+        },
+        "nonvacuity": "有限 Ramsey 定理见证每个正 k 的候选 n 集合非空。全称图量词有空图实例，任一自然数阈值后均有无限多个正索引。",
+        "preparer": "site-publication-b0a922cee4a83880e6edef25be8daa59ebe1393b",
+        "reviewer": "site-review-uFd6OKchwTVAYGz2cinmy0MKuZq-FSFn-MYyKrEn43s",
+        "source_sha256": "cc980d26e7bc1668890b60064d98fa5ef8195e695ff790a853738bec6107cd68",
+        "target_digest": "80a79b7df6e3783d4358a89fc151c3a9df444c565098e923b08996ceb238b74d"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "December 1957, page 21 immediately after equation (2). The existence question is also the first part of Section V, equation (1), in the 1981 paper.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proved the classical exponential lower bound. Chen, Fan and Wang give a computer-assisted exponential upper bound. A Formal Conjectures statement uses an unspecified answer to denote the limit.",
+        "revision": "b0a922cee4a83880e6edef25be8daa59ebe1393b",
+        "sha256": "cc980d26e7bc1668890b60064d98fa5ef8195e695ff790a853738bec6107cd68"
+      },
+      "state": "ready",
+      "target_digest": "80a79b7df6e3783d4358a89fc151c3a9df444c565098e923b08996ceb238b74d"
     }
   }
 }
