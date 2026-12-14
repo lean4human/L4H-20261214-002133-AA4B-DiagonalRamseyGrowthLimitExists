@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k 等于一时最小顶点数为一。对任意正 k，所有 n 小于 k 都因 Fin n 的子集基数至多为 n 而失败。",
+      "clause": "ramsey-minimum",
+      "conclusion": "对每个正整数 k，ramsey k 等于二色完全图保证出现单色 k 团所需的最小顶点数。",
+      "definitions": "sInf 取满足后续图性质的自然数集合的下确界。自然数上非空集合的下确界就是最小元。",
+      "dependencies": "对应依赖自然数良序、有限 Ramsey 定理与 Fin n 的基数。原论文第 21 页定义了相同阈值并引用有限 Ramsey 定理。",
+      "hypotheses": "原文用正整数 k 并取最小正整数 n。对 k 至少为一，零顶点无法提供 k 个不同顶点，所以可在 Lean 中遍历自然数 n。",
+      "nonvacuity": "有限 Ramsey 定理给出合格的 n。例如正 k 时组合数 C(2k−2,k−1) 是一个上界，因此 sInf 所作用的集合非空。",
+      "quantifiers": "每个团阶 k 分别定义一个最小顶点数 n。是否合格由该 n 上的全部图共同决定。",
+      "scope_and_credit": "使用 Erdős 1957 年第 21 页的 f(k,k) 定义。对角的两个团阶都是 k，题面中的 R(k,k) 是现行记号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "G 为空图或完全图时对应所有边同色，两种情形都在量词中。n 为零或一时没有边，仍各有一个染色。",
+      "clause": "all-edge-colourings",
+      "conclusion": "遍历所有 G 等价于遍历固定顶点数完全图的所有二色染边。互换颜色对应把 G 换成 G 的补图。",
+      "definitions": "将完全图每条无向边的红色状态读作 G 的邻接关系，蓝色读作不同顶点之间在 G 中的非邻接关系。",
+      "dependencies": "对应依赖 Mathlib 的 SimpleGraph 邻接及补图语义。补图保留顶点集，把不同顶点上的非邻接变成邻接。",
+      "hypotheses": "SimpleGraph 的邻接对称且无自环，恰好适用于无向完全图的边。每对不同顶点选择一种颜色，允许只用其中一种颜色。",
+      "nonvacuity": "每个 Fin n 上至少有空图，因此全称染色要求总含实例。例如 n 小于正 k 时，空图也无法提供 k 个顶点。",
+      "quantifiers": "对固定 n，先遍历顶点集 Fin n 上的每个简单图 G，再在该图及其补图中寻找见证。见证可随 G 改变。",
+      "scope_and_credit": "这一编码实现 Erdős 1957 年第 21 页给出的两种等价表述，即团或独立集，以及红团或蓝团。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 等于一时单点集在两个图中都构成团，颜色条件在没有内部边时自动成立。k 大于 n 时任何 S 都无法满足基数条件。",
+      "clause": "monochromatic-clique",
+      "conclusion": "存在一个大小恰为 k 的 S，使其内部每条边同色。题面中的一个单色完全子图与 Lean 的存在见证逐项对应。",
+      "definitions": "Finset 的基数固定顶点数为 k。IsClique 对 S 内每对不同顶点要求邻接，在 G 或其补图中成立分别表示全红或全蓝。",
+      "dependencies": "对应依赖 Finset 基数与转成 Set 后元素不变的性质，以及 Mathlib 中 IsClique 的两两邻接定义。",
+      "hypotheses": "S 的顶点来自 Fin n，无重数。一个单色完全子图允许从更大的同色团中任取 k 个顶点，所以精确基数与原文含有 K_k 一致。",
+      "nonvacuity": "k 至少为二时，相应分支须对 S 内的每条边验证同一种颜色。例如红蓝混合的三顶点集不满足任一分支。",
+      "quantifiers": "对每个固定 G 存在一个由 k 个不同顶点组成的有限集 S。两个析取分支以同一个 S 为见证，只需其中一支成立。",
+      "scope_and_credit": "这是 1957 年原文对角情形的单色团要求。对所有染色分别找一个团即可，原文没有要求两种颜色都出现同阶团。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 等于零时可取空顶点见证，实数除法也有总定义。该点与正整数序列的任何充分远尾部无交集。",
+      "clause": "positive-index-tail",
+      "conclusion": "在全部自然数上沿 atTop 收敛等价于在正整数序列上收敛，所得极限相同，否定方向也保持这个等价。",
+      "definitions": "自然数上的 atTop 由所有达到某一下界的尾部生成，nhds L 是实数 L 的邻域滤子。改变有限多个初值不改变 Tendsto。",
+      "dependencies": "对应依赖自然数上 Filter.atTop 的最终量词与实数通常拓扑。阈值取原阈值和一的较大值就可双向传递尾部条件。",
+      "hypotheses": "k 为正是原文索引条件。Lean 允许总函数在 k 等于零处取值，而可共同使用的阈值至少为一，故零项不参与任何尾部验收。",
+      "nonvacuity": "任何自然数阈值后仍有无穷多个正整数。找到某个尾部中的单项或某条收敛子列不足以满足该全称要求。",
+      "quantifiers": "对任意正误差须存在阈值，且每个达到阈值的自然数 k 都须满足误差界。阈值可提高到至少一，因此尾部范围与正整数一致。",
+      "scope_and_credit": "1957 年随 k 趋于无穷和 1981 年式（1）随 n 趋于无穷均指全部正整数尾部。Lean 中 n 已用于图的顶点数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实数邻域排除了扩展实数无穷作为见证。在正 k 的范围内，根指数始终为实数倒数，零项对正反方向均无影响。",
+      "clause": "existence-of-real-limit",
+      "conclusion": "证明该 Prop 就建立有限实数极限的存在。证明整个 Prop 的否定，就对每一个实数 L 排除收敛于 L。",
+      "definitions": "将自然数 Ramsey 阈值转为实数，Real.rpow 的指数是实数中的一除以 k。在正 k 及正底数上，这就是原文的 k 次方根。",
+      "dependencies": "数学对应只用有限图阈值、实数幂和实数滤子收敛。Chen、Fan、Wang 的上界及外部 Lean 上界文件都不是目标的输入。",
+      "hypotheses": "正 k 时 Ramsey 阈值至少为 k，底数为正且实数除数非零。目标不预设候选值、单调性、特殊子列或文献上界。",
+      "nonvacuity": "有限 Ramsey 定理只保证每一项有定义。已知指数界给出有界性和子列信息，仍需控制全序列的尾部才能建立这个存在量词。",
+      "quantifiers": "存在一个实数 L 对整个序列有效。给定任意正误差后，可选一个自然数阈值使该阈值后的所有 k 对同一 L 满足误差界。",
+      "scope_and_credit": "此存在量词完整覆盖 1957 年的猜想和 1981 年式（1）的第一问。1981 年的第二问另要求确定唯一极限的精确值。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "60d4bbda87f1941a41c97c22589f0d858e74428840eeef58dc09e4e493e8a6be",
+  "repository": "lean4human/L4H-20261214-002133-AA4B-DiagonalRamseyGrowthLimitExists",
+  "reviewer_operation": "site-review-uFd6OKchwTVAYGz2cinmy0MKuZq-FSFn-MYyKrEn43s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 的 Remarks on a theorem of Ramsay（1957 年 12 月）第 21 页先给出图论和染色的等价表述并定义 f(k,l)，随后在式（2）后一整句独立猜测 f(k,k) 的 k 次方根极限存在。其 1981 年论文第 V 节式（1）后写明第一问是存在性、第二问是求值，并分别悬赏。1988 年第 83 页式（2）后明确悬赏存在性的证明和否证，并另列求值奖金。冻结题的两个验证方向因此都完整回答指定子问。E77 索引的求值正文及上游带答案占位的形式陈述对应另一问。已核的外部指数界约束上、下极限，未建立二者相等或不等。",
+  "source_digest": "cc980d26e7bc1668890b60064d98fa5ef8195e695ff790a853738bec6107cd68",
+  "target_id": "proposition"
+}
