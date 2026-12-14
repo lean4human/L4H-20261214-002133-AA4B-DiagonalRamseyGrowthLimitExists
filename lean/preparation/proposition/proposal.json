@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $k$, let $R(k,k)$ be the least positive integer $n$",
+      "id": "ramsey-minimum",
+      "lean_fragment": "let ramsey : ℕ → ℕ := fun k =>\n  sInf {n : ℕ |",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each colouring assigns one of the two colours to every edge.",
+      "id": "all-edge-colourings",
+      "lean_fragment": "∀ G : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "都含有一个单色完全子图 $K_k$。",
+      "id": "monochromatic-clique",
+      "lean_fragment": "∃ S : Finset (Fin n),\n    S.card = k ∧\n      (SimpleGraph.IsClique G (↑S : Set (Fin n)) ∨\n       SimpleGraph.IsClique (Gᶜ) (↑S : Set (Fin n)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下标 $k$ 遍历正整数。",
+      "id": "positive-index-tail",
+      "lean_fragment": "Filter.atTop (nhds L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the real limit $$\\lim_{k\\to\\infty} R(k,k)^{1/k}$$ exist?",
+      "id": "existence-of-real-limit",
+      "lean_fragment": "∃ L : ℝ,\n  Filter.Tendsto\n    (fun k : ℕ => Real.rpow (ramsey k : ℝ) (1 / (k : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0a922cee4a83880e6edef25be8daa59ebe1393b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes arbitrary two-colourings by finite simple graphs and their complements and asks whether the resulting sequence converges to a real number. A proof of the proposition or of its negation settles the existence question.",
+      "credit": "Paul Erdős posed the existence conjecture in 1957 and explicitly distinguished it from finding the exact value in 1981. He proved the classical exponential lower bound. Guantao Chen, Qiong Fan and Chunxiang Wang later gave a computer-assisted exponential upper bound.",
+      "motivation": "Taking the root of each diagonal Ramsey number isolates its exponential growth rate. The question asks whether these roots settle to one real number as the clique order increases.",
+      "statement": "For each positive integer $k$, let $R(k,k)$ be the least positive integer $n$ such that every red–blue colouring of the edges of the complete graph $K_n$ contains a monochromatic copy of $K_k$. Does the real limit $$\\lim_{k\\to\\infty} R(k,k)^{1/k}$$ exist?",
+      "title": "Erdős’s conjecture on the existence of the diagonal Ramsey growth limit"
+    },
+    "zh": {
+      "contribution": "Lean 命题用有限简单图及其补图表示完全图的任意二色染边，并询问相应序列是否收敛到一个实数。证明该命题或其否定都能回答存在性一问。",
+      "credit": "保罗·埃尔德什在一九五七年提出存在性猜想，在一九八一年明确区分存在性与精确求值。他证明了经典指数下界。Guantao Chen、Qiong Fan 和 Chunxiang Wang 后来给出了计算机辅助的指数上界。",
+      "motivation": "对每个对角拉姆齐数取相应的方根，可以考察其指数增长率。原问关心随着团阶增大，这些方根是否趋于同一个实数。",
+      "statement": "对每个正整数 $k$，令 $R(k,k)$ 为最小的正整数 $n$，使得完全图 $K_n$ 的任意红蓝染边都含有一个单色完全子图 $K_k$。实数极限 $$\\lim_{k\\to\\infty} R(k,k)^{1/k}$$ 是否存在？",
+      "title": "埃尔德什关于对角拉姆齐数增长极限存在性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-002133-AA4B-DiagonalRamseyGrowthLimitExists",
+  "review_scope": {
+    "boundary_cases": "对正 k，n 等于零及 n 小于 k 都无法提供足量顶点。k 等于一时最小顶点数是一。自然数索引增加的零项不影响 atTop。",
+    "correspondence": {
+      "conclusion": "Lean 在实数中量化一个 L，要求所有自然数尾部上的 Ramsey 根序列趋近 L。证明其整体否定就排除每个实数 L。",
+      "correspondence": "中英文题面与假设逐项对应。两种语言均明确正索引、最小正顶点数、每一种红蓝染边、同阶单色团和整个序列的实数极限。",
+      "definitions": "原文 f(k,k) 与冻结稿 R(k,k) 都取对每种染边保证存在单色 k 团的最小顶点数。Lean 用简单图、补图及相同顶点集表达两种颜色。",
+      "hypotheses": "正整数 k 决定两种颜色相同的团阶，每条无向边恰分一种颜色。有限 Ramsey 定理保证合格顶点数存在。",
+      "reviewer": "site-review-uFd6OKchwTVAYGz2cinmy0MKuZq-FSFn-MYyKrEn43s",
+      "scope": "收录的是 1957 年独立猜想及 1981 年第一问。Erdős Problems 第 77 题的主文要求精确求值，注释另载存在性的独立悬赏。",
+      "source_statement": "1957 年 12 月原文第 21 页式（2）后猜测对角 Ramsey 数的 k 次方根有极限。1981 年第 V 节式（1）把证明存在性和确定数值分别列出。"
+    },
+    "dependencies": "冻结文件仅导入 Mathlib，并使用自然数 sInf、有限集合、简单图及其补图、实数幂和滤子收敛。外部文献及占位声明没有用于定义这个 Prop。",
+    "domains": "顶点数 n 和团阶 k 在 Lean 中为自然数，图的顶点类型是 Fin n。极限和幂指数均为实数，正文中的 k 遍历正整数。",
+    "nonvacuity": "有限 Ramsey 定理见证每个正 k 的候选 n 集合非空。全称图量词有空图实例，任一自然数阈值后均有无限多个正索引。",
+    "preparer": "site-publication-b0a922cee4a83880e6edef25be8daa59ebe1393b",
+    "reviewer": "site-review-uFd6OKchwTVAYGz2cinmy0MKuZq-FSFn-MYyKrEn43s",
+    "source_sha256": "cc980d26e7bc1668890b60064d98fa5ef8195e695ff790a853738bec6107cd68",
+    "target_digest": "80a79b7df6e3783d4358a89fc151c3a9df444c565098e923b08996ceb238b74d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "December 1957, page 21 immediately after equation (2). The existence question is also the first part of Section V, equation (1), in the 1981 paper.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proved the classical exponential lower bound. Chen, Fan and Wang give a computer-assisted exponential upper bound. A Formal Conjectures statement uses an unspecified answer to denote the limit.",
+    "revision": "b0a922cee4a83880e6edef25be8daa59ebe1393b",
+    "sha256": "cc980d26e7bc1668890b60064d98fa5ef8195e695ff790a853738bec6107cd68"
+  },
+  "source_digest": "cc980d26e7bc1668890b60064d98fa5ef8195e695ff790a853738bec6107cd68",
+  "sources": {
+    "README.md": {
+      "sha256": "cc980d26e7bc1668890b60064d98fa5ef8195e695ff790a853738bec6107cd68"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet ramsey : ℕ → ℕ := fun k =>\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n), ∃ S : Finset (Fin n),\n    S.card = k ∧\n      (SimpleGraph.IsClique G (↑S : Set (Fin n)) ∨\n       SimpleGraph.IsClique (Gᶜ) (↑S : Set (Fin n)))}\n∃ L : ℝ,\n  Filter.Tendsto\n    (fun k : ℕ => Real.rpow (ramsey k : ℝ) (1 / (k : ℝ)))\n    Filter.atTop (nhds L)\n)\n",
+    "state": "preparing",
+    "target_digest": "80a79b7df6e3783d4358a89fc151c3a9df444c565098e923b08996ceb238b74d"
+  },
+  "target_id": "proposition"
+}
